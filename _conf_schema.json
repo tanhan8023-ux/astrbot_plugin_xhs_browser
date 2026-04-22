@@ -1,0 +1,78 @@
+{
+  "xhs_skills_path": {
+    "description": "xiaohongshu-skills 项目路径（包含 scripts/cli.py 的目录）",
+    "type": "string",
+    "default": "",
+    "hint": "例如: D:\\xiaohongshu 或 /home/user/xiaohongshu-skills，需要先安装好该项目并配置好浏览器扩展"
+  },
+  "bridge_url": {
+    "description": "Bridge Server WebSocket 地址",
+    "type": "string",
+    "default": "ws://localhost:9333",
+    "hint": "默认 ws://localhost:9333，一般不需要修改"
+  },
+  "python_path": {
+    "description": "Python 解释器路径（留空则使用系统默认 python）",
+    "type": "string",
+    "default": "",
+    "hint": "如果 xiaohongshu-skills 使用 uv 虚拟环境，填写该环境的 python 路径"
+  },
+  "auto_browse_enabled": {
+    "description": "是否开启自动浏览",
+    "type": "bool",
+    "default": false,
+    "hint": "开启后机器人会定期自动刷小红书推荐和搜索感兴趣的内容"
+  },
+  "browse_interval_min": {
+    "description": "自动浏览最小间隔（分钟）",
+    "type": "int",
+    "default": 30,
+    "hint": "两次自动浏览之间的最小间隔"
+  },
+  "browse_interval_max": {
+    "description": "自动浏览最大间隔（分钟）",
+    "type": "int",
+    "default": 90,
+    "hint": "两次自动浏览之间的最大间隔，实际间隔在最小和最大之间随机"
+  },
+  "interests": {
+    "description": "兴趣关键词（逗号分隔）",
+    "type": "string",
+    "default": "美食,旅行,摄影,音乐,穿搭",
+    "hint": "自动浏览时会搜索这些关键词，也用来过滤推荐内容"
+  },
+  "auto_like_probability": {
+    "description": "自动浏览时对感兴趣帖子的点赞概率（0-1）",
+    "type": "float",
+    "default": 0.3,
+    "hint": "值越大越频繁点赞，建议 0.2-0.5"
+  },
+  "auto_collect_probability": {
+    "description": "自动浏览时对感兴趣帖子的收藏概率（0-1）",
+    "type": "float",
+    "default": 0.1,
+    "hint": "值越大越频繁收藏，建议 0.05-0.2"
+  },
+  "max_likes_per_session": {
+    "description": "单次自动浏览最多点赞数",
+    "type": "int",
+    "default": 3
+  },
+  "max_collects_per_session": {
+    "description": "单次自动浏览最多收藏数",
+    "type": "int",
+    "default": 1
+  },
+  "share_to_chat": {
+    "description": "是否在自动浏览后向主人分享看到的内容",
+    "type": "bool",
+    "default": true,
+    "hint": "开启后机器人刷完小红书会在聊天中分享有趣的帖子"
+  },
+  "owner_session_id": {
+    "description": "主人的会话 ID（用于主动分享）",
+    "type": "string",
+    "default": "",
+    "hint": "填写你和机器人私聊的会话 ID"
+  }
+}

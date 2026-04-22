@@ -1,0 +1,52 @@
+# 小红书浏览器 Docker 部署方案
+#
+# 使用方法:
+#   1. 把此文件放到服务器上（比如 /opt/xhs-deploy/）
+#   2. 把 xiaohongshu-skills 代码放到同目录下的 xiaohongshu-skills/
+#   3. docker compose up -d
+#   4. 浏览器打开 http://服务器IP:6901 进入远程桌面
+#   5. 在远程桌面的 Chrome 中安装 XHS Bridge 扩展
+#   6. 在远程桌面的 Chrome 中扫码登录小红书
+#   7. AstrBot 插件配置好后即可使用
+#
+# 架构:
+#   AstrBot容器 → bridge_server(9333) ← Chrome容器(浏览器扩展)
+#                     ↑
+#               xhs-bridge 容器运行
+
+version: "3.8"
+
+services:
+  # ─── Chrome 浏览器（带远程桌面） ──────────────────────
+  xhs-chrome:
+    image: kasmweb/chrome:1.16.1
+    container_name: xhs-chrome
+    restart: unless-stopped
+    ports:
+      - "6901:6901"    # VNC 远程桌面（浏览器访问）
+    environment:
+      - VNC_PW=${VNC_PASSWORD:-xhs123456}
+    shm_size: "2g"
+    volumes:
+      # 挂载扩展目录，方便在 Chrome 中加载
+      - ./xiaohongshu-skills/extension:/home/kasm-user/xhs-extension:ro
+    networks:
+      - xhs-net
+
+  # ─── Bridge Server + CLI（Python 环境） ─────────────
+  xhs-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile.bridge
+    container_name: xhs-bridge
+    restart: unless-stopped
+    ports:
+      - "9333:9333"    # Bridge WebSocket 端口
+    volumes:
+      - ./xiaohongshu-skills:/app/xiaohongshu-skills:ro
+    networks:
+      - xhs-net
+
+networks:
+  xhs-net:
+    driver: bridge

@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# 安装依赖
+RUN pip install --no-cache-dir requests websockets
+
+# Bridge server 入口
+CMD ["python", "/app/xiaohongshu-skills/scripts/bridge_server.py", "--port", "9333"]

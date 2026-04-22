@@ -1,0 +1,6 @@
+name: astrbot_plugin_xhs_browser
+display_name: "小红书浏览器"
+desc: "让机器人刷小红书！基于 xiaohongshu-skills 浏览器自动化引擎，支持搜索、推荐、点赞、收藏、评论，还能自动刷帖互动。"
+version: "1.0.0"
+author: "tanhan8023-ux"
+repo: "https://github.com/tanhan8023-ux/astrbot_plugin_xhs_browser"
